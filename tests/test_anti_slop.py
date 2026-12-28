@@ -343,6 +343,7 @@ class SkillTests(unittest.TestCase):
         description = re.search(r"^description: (.*)$", self.text, re.M)[1]
         self.assertLess(description.index("look at its drawn examples before starting"), 120, "a cut description still says it")
         self.assertLessEqual(len(description), 1024)
+        self.assertNotRegex(description, r": | #", "it breaks the YAML header")
 
     def test_it_ends_with_a_proof_for_each_rule(self) -> None:
         final = self.text.split("## Final check\n")[1]
