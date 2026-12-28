@@ -4,7 +4,7 @@ A skill for coding agents that removes the generated look from interfaces, text 
 
 | Before | After |
 | --- | --- |
-| ![A crowded screen with gradients, badges and boxes](docs/before.png) | ![The same screen with only what people use](docs/after.png) |
+| ![A crowded dashboard with a violet gradient, badges and boxes](docs/before.png) | ![The same screen: the kiln shelf by shelf, each piece in its glaze, and the heat curve](docs/after.png) |
 
 ## Install
 
