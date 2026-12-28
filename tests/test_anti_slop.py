@@ -188,6 +188,11 @@ class DetectorTests(unittest.TestCase):
             with self.subTest(label):
                 self.assertEqual(set(), names("a.md", content))
 
+    def test_a_brand_page_keeps_its_decoration(self) -> None:
+        css = ".x { background: linear-gradient(90deg, #7c3aed, #2563eb); }\n.e { text-transform: uppercase; letter-spacing: .12em; }"
+        self.assertEqual({"gradient", "caps"}, {c for c, _ in found("a.css", css)})
+        self.assertEqual({"caps"}, {c for c, _ in found("a.css", css, "--brand")})
+
     def test_mixed_date_formats(self) -> None:
         self.assertEqual([("date-format", 2)], found("a.html", "<td>4 Jan 2027</td>\n<td>05/01/27</td>"))
         self.assertIn("date-format", names("a.html", "<td>Jan 4, 2027</td><td>2027-01-06</td>"))
@@ -352,6 +357,13 @@ class SkillTests(unittest.TestCase):
 
     def test_it_stays_short(self) -> None:
         self.assertLess(len(self.text), 20_000)  # 16,000 until it took in the writing skills
+
+    def test_it_judges_before_it_applies(self) -> None:
+        self.assertLess(self.text.index("## Judge before you apply"), self.text.index("## Who decides"))
+        judge = self.text.split("## Judge before you apply")[1].split("\n## ")[0]
+        for part in ("brand page", "What makes it itself", "better, not only cleaner", "few findings"):
+            with self.subTest(part):
+                self.assertIn(part, judge)
 
     def test_it_has_a_design_part_and_a_copy_part(self) -> None:
         design, copy = self.text.split("## Part 1: Design")[1].split("## Part 2: Copy")

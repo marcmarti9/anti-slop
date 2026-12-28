@@ -19,13 +19,14 @@ cp -r anti-slop/skills/anti-slop ~/.claude/skills/
 
 ## Use
 
-Ask your agent: "use anti-slop on this screen" or "on this text". It reads the rules, looks at the examples and ends with a proof for each rule.
+Ask your agent: "use anti-slop on this screen" or "on this text". It decides first what kind of thing it is: a tool is cleaned up, a brand page keeps its shapes, colour and movement. Then it tells you the few things worth changing.
 
 The script also works alone. It needs Python 3.10 or later, and Chrome, Edge or Chromium for the pictures:
 
 ```sh
 python skills/anti-slop/scripts/antislop.py check src/
 python skills/anti-slop/scripts/antislop.py check email.md
+python skills/anti-slop/scripts/antislop.py check --brand site/
 python skills/anti-slop/scripts/antislop.py start
 ```
 
