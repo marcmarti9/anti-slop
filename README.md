@@ -1,6 +1,6 @@
 # Marc's anti-slop
 
-A skill for coding agents that removes the generated look from interfaces, text and motion. It has 63 rules, drawn before and after examples, wording in English and Spanish, and a script that finds the mechanical signs.
+A skill for coding agents that removes the generated look from interfaces, text and motion. It has 64 rules, drawn before and after examples, wording in English and Spanish, and a script that finds the mechanical signs.
 
 | Before | After |
 | --- | --- |
