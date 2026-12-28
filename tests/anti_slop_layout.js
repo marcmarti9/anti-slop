@@ -170,8 +170,8 @@ function measure(frame) {
       const right = r.right - parseFloat(s.borderRightWidth) - parseFloat(s.paddingRight);
       for (const child of card.children) {
         if (child.tagName === 'STYLE' || child.tagName === 'svg' || !visible(child)) continue;
-        const parts = textRects(child).concat([child, ...child.querySelectorAll('input, button, img, .btn, .ic, .none, .card')]
-          .filter((x) => x.matches('input, button, img, .btn, .ic, .none, .card')).map((x) => x.getBoundingClientRect()));
+        const parts = textRects(child).concat([child, ...child.querySelectorAll('input, button, img, .btn, .ic, .icon, .none, .card')]
+          .filter((x) => x.matches('input, button, img, .btn, .ic, .icon, .none, .card')).map((x) => x.getBoundingClientRect()));
         const ink = union(parts);
         if (ink && Math.abs(ink.left - left) >= 1 && Math.abs(ink.right - right) >= 1)
           say(`off the card's edges by ${Math.round(ink.left - left)}px: ${child.textContent.trim().slice(0, 30)}`);
