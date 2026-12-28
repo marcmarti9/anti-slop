@@ -6,7 +6,7 @@ license: Apache-2.0
 
 # Marc's anti-slop
 
-Slop is what appears when nobody decided. A decoration, a sentence or an animation is slop when you could move it to another product and nobody would notice. The fix is a decision, most often to delete decoration or words, never a function.
+Slop is what appears when nobody decided: a decoration, a sentence or an animation you could move to another product and nobody would notice. The fix is a decision, most often to delete decoration or words, never a function.
 
 ## Before you start
 
@@ -22,7 +22,7 @@ Every time, before the first change or finding:
 When two sources disagree, the higher one wins:
 
 1. What the user has asked for or already decided.
-2. The project's own rules: design system, tokens, components, brand, glossary, written decisions. If a project reserves a gradient or a colour for one meaning, keep it for that meaning and nowhere else.
+2. The project's own rules: design system, tokens, components, brand, glossary, written decisions. A gradient or colour reserved for one meaning keeps only that meaning.
 3. The rules below.
 4. Your taste.
 
@@ -47,7 +47,7 @@ If the screen already passes the final check, say so and stop.
 5. **Rewrite, then restyle, then move.** Words decide sizes, sizes decide layout, motion comes last.
 6. **Critique.** Render it with real, long, empty and failing data, on a phone and a laptop. Delete what still fails check 3, and check that its character is still there (L7).
 
-For a large redesign, sketch three options with different structures and let the user choose.
+For a large redesign, let the user choose between three sketches with different structures.
 
 ## The rules
 
@@ -56,13 +56,13 @@ An id in the pictures is its rule here. `antislop.py example S1` prints the code
 ### Text
 
 - **T1 Delete text nobody acts on.** Help under every field, sentences that describe the screen, and sentences that only reassure. One line of help at most; anything longer goes behind a (?).
-- **T2 Say each fact once per screen.** A title, a badge and a sentence that say the same thing are one title. A change the screen already shows, such as a switch now on, gets no success message.
-- **T3 Write literally, in the user's words.** One word per concept everywhere. No slogans, sales verbs, AI filler words (listed in references/text.md), internal names, codes or jargon. Time left is said as people say it: "5 minutes", not "04:58".
+- **T2 Say each fact once per screen.** A change the screen already shows, such as a switch now on, gets no success message.
+- **T3 Write literally, in the user's words.** One word per concept everywhere. No slogans, sales verbs, AI filler words (listed in references/text.md), internal names, codes or jargon. Time left as people say it: "5 minutes", not "04:58".
 - **T4 Buttons name the action.** Verb plus object: "Delete invoice", "Guardar cambios". The same action keeps the same words in the button, the dialog and the result.
 - **T5 Sentence case, no labels above titles.** No eyebrows, tracked capitals, "01 / 02 / 03" or pills over a headline. Number only steps that happen in that order.
 - **T6 Do not glue values with separators.** No "3 items · Paid · Tuesday". Give each value a column, a line or a gap.
 - **T7 Invent nothing.** No made-up numbers, customers, quotes or uptime. Ask if an existing one is real before deleting it. Sample data is plausible and declared.
-- **T8 No greetings, cheering or jokes.** The title names the screen. No exclamation marks, none of it in errors above all.
+- **T8 No greetings, cheering or jokes.** The title names the screen. No exclamation marks. Least of all in errors.
 - **T9 No formula sentences.** Not "not X but Y", no groups of three by habit, no closing one-liner, no run-up before the point.
 - **T10 Plain punctuation.** No dashes as connectors, no decorative symbols. Quotes and ellipses follow the project's language and existing style.
 - **T11 Errors say what happened and what to do. Empty states say what will appear here.** Mark the field at fault. Add a button only if the person can act, and name the fix ("Change card"), not a retry that will fail again.
@@ -80,7 +80,7 @@ An id in the pictures is its rule here. `antislop.py example S1` prints the code
 - **S8 One radius scale.** Inner radius is the outer radius minus the padding.
 - **S9 Readable contrast.** 4.5:1 for text, 3:1 for large text, icons and focus. Check it on the real background, in both themes.
 - **S10 Finish what the browser draws.** Thin scrollbar in the project's colours, focus ring, selection, native controls.
-- **S11 Do not draw a photo.** Where a product, person or place goes: a real photo, or a neutral gap with an initial, an icon or "No photo". Drawings that explain something are fine.
+- **S11 Do not draw things with code.** A bag or a person made of SVG or CSS shapes looks flat and crude. Use a real photo, a generated picture or a 3D render, or else a neutral gap with an initial, an icon or "No photo". Exceptions: a concept demo, or a product drawn that way throughout. Charts, plans and icons are fine.
 - **S12 A card is for a thing of its own,** one that is opened, moved, compared or bought: a product, a booking, a screen, a dialog. A section, a setting or a list of facts gets space, a title and hairlines. Cards are fine; a page made of them is not. Never a card inside a card.
 
 ### Type
