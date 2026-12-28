@@ -1,6 +1,6 @@
 # Marc's anti-slop
 
-A skill for coding agents that removes the generated look from interfaces, text and motion. It has 64 rules, drawn before and after examples, wording in English and Spanish, and a script that finds the mechanical signs.
+A skill for coding agents that removes what makes work look or sound machine-made. It has two parts, design (screens, layout, colour, motion, data) and copy (interface text, web copy, emails, posts, articles), with 73 rules, drawn before and after examples, wording in English and Spanish, and a script that finds the mechanical signs.
 
 | Before | After |
 | --- | --- |
@@ -19,12 +19,13 @@ cp -r anti-slop/skills/anti-slop ~/.claude/skills/
 
 ## Use
 
-Ask your agent: "use anti-slop on this screen". It reads the rules, looks at the examples and ends with a proof for each rule.
+Ask your agent: "use anti-slop on this screen" or "on this text". It reads the rules, looks at the examples and ends with a proof for each rule.
 
 The script also works alone. It needs Python 3.10 or later, and Chrome, Edge or Chromium for the pictures:
 
 ```sh
 python skills/anti-slop/scripts/antislop.py check src/
+python skills/anti-slop/scripts/antislop.py check email.md
 python skills/anti-slop/scripts/antislop.py start
 ```
 

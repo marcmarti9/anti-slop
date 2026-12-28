@@ -13,6 +13,7 @@ The text, code and examples of `skills/anti-slop` are licensed under Apache-2.0.
 - [Appllama/appllama-skills](https://github.com/Appllama/appllama-skills). Copyright (c) 2026 Antmind Ventures Private Limited (appllama.io)
 - [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design). Copyright (c) 2025 Cathryn Lavery
 - [gwevans/skills](https://github.com/gwevans/skills). Copyright (c) 2026 Grant Evans
+- [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill). Copyright (c) 2026 Jake Schincariol
 
 > Permission is hereby granted, free of charge, to any person obtaining a copy
 > of this software and associated documentation files (the "Software"), to deal

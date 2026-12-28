@@ -172,6 +172,22 @@ class DetectorTests(unittest.TestCase):
             with self.subTest(text):
                 self.assertEqual(set(), names("a.html", f"<p>{text}</p>"))
 
+    def test_prose_files(self) -> None:
+        signs = {"invisible": "The bike\u200b is ready", "leftover": "Great question! The bike is ready.", "run-up": "Here's the thing: salt eats chains.",
+                 "contrast": "It's not just a lock. It holds 500 kg.", "bait": "Tag someone who rides.",
+                 "stock-words": "A robust plan is crucial.\nIt will foster trust.", "hype": "Supercharge your rides"}
+        for check, content in signs.items():
+            with self.subTest(check):
+                self.assertIn(check, names("a.md", content))
+        self.assertIn("contrast", names("a.txt", "No es solo una tienda, es tu taller."))
+        self.assertIn("leftover", names("a.txt", "Espero que te sirva."))
+        self.assertIn("run-up", names("a.html", "<p>Cabe destacar que abrimos el lunes</p>"))
+        for label, content in {"a quotation": "> Great question! Here's the thing.", "code": "```\nFollow for more\n```\nRun `delve` first.",
+                               "front matter": "---\ntitle: Supercharge your day\n---\nThe bike is ready.", "one stock word": "The frame is robust.",
+                               "typography and a flag": "1.250,00\u00a0\u20ac, and \u0645\u06cc\u200c\u0631\u0648\u0645", "a real step": "- [ ] Take the wheel out"}.items():
+            with self.subTest(label):
+                self.assertEqual(set(), names("a.md", content))
+
     def test_mixed_date_formats(self) -> None:
         self.assertEqual([("date-format", 2)], found("a.html", "<td>4 Jan 2027</td>\n<td>05/01/27</td>"))
         self.assertIn("date-format", names("a.html", "<td>Jan 4, 2027</td><td>2027-01-06</td>"))
@@ -279,13 +295,13 @@ class SkillTests(unittest.TestCase):
         self.page = (SKILL / "examples" / "index.html").read_text(encoding="utf-8")
 
     def test_rule_ids_are_unique(self) -> None:
-        self.assertEqual(64, len(self.rules))
+        self.assertEqual(73, len(self.rules))
         self.assertEqual(len(self.rules), len(set(self.rules)))
 
     def test_references_point_to_real_rules_and_files(self) -> None:
         for path in SKILL.rglob("*.md"):
             text = path.read_text(encoding="utf-8")
-            for rule in re.findall(r"\b([TSYLBMDP]\d{1,2})\b", text):
+            for rule in re.findall(r"\b([TSYLBMDPW]\d{1,2})\b", text):
                 self.assertIn(rule, self.rules, f"{path.name}: {rule}")
             for link in re.findall(r"\]\((?!https?:)([^)#]+)\)", text):
                 self.assertTrue((path.parent / link).exists(), f"{path.name}: {link}")
@@ -334,7 +350,13 @@ class SkillTests(unittest.TestCase):
         self.assertIn("a rule without proof is not finished", final)
 
     def test_it_stays_short(self) -> None:
-        self.assertLess(len(self.text), 16_000)
+        self.assertLess(len(self.text), 20_000)  # 16,000 until it took in the writing skills
+
+    def test_it_has_a_design_part_and_a_copy_part(self) -> None:
+        design, copy = self.text.split("## Part 1: Design")[1].split("## Part 2: Copy")
+        copy = copy.split("## Both parts")[0]
+        self.assertEqual(set("SYLBMD"), {r[0] for r in re.findall(r"^- \*\*([A-Z]\d+) ", design, re.M)})
+        self.assertEqual(set("TW"), {r[0] for r in re.findall(r"^- \*\*([A-Z]\d+) ", copy, re.M)})
 
     def test_start_says_what_is_missing(self) -> None:
         spec = importlib.util.spec_from_file_location("antislop_start", SCRIPT)
@@ -369,7 +391,7 @@ class SkillTests(unittest.TestCase):
         records = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
         repos = {r["repo"] for r in records}
         credits = (SKILL / "references" / "sources.md").read_text(encoding="utf-8")
-        self.assertEqual(11, len(repos))
+        self.assertEqual(12, len(repos))
         for repo in repos:
             self.assertIn(repo.split("/")[1], credits)
         notices = (ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
