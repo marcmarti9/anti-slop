@@ -1,66 +1,91 @@
 <!doctype html>
-<!-- screen-before.html after the method in SKILL.md. What moved is in ledger.md. Everything in it is invented. -->
+<!-- screen-before.html after the method in SKILL.md. What moved is in ledger.md. Everything in it is invented.
+     The colours come from the studio: the green is its house glaze, and each piece is drawn in the glaze it will have. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Firings</title>
   <style>
-    :root { color-scheme: light; --page: #f4f5f5; --surface: #fff; --ink: #1d2021; --muted: #586063; --line: #dee2e3;
-      --line-strong: #a6aeb1; --hover: #eef0f0; --accent: #a63a1b; --accent-strong: #8a2f15; --piece: #dfe4e5; }
-    * { box-sizing: border-box; }
+    :root { color-scheme: light; --page: #fff; --kiln: #e4ede9; --ink: #14231f; --muted: #50625c; --line: #d5dfdb;
+      --line-strong: #8fa39c; --hover: #eff5f2; --accent: #0f5c4c; --accent-strong: #0a473a; --side: #123c33; --brick: #7d938b; --foot: #d9cfbd;
+      --celadon: #7fae98; --cobalt: #2c5390; --butter: #dcc25a; --chun: #86b3cc; --copper: #2f8576; --iron: #3c4744; --warn: #a3122a; }
+    *, ::before, ::after { box-sizing: border-box; }
     html { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; background: var(--page); }
-    body { margin: 0; font: 14px/1.45 system-ui, sans-serif; color: var(--ink); display: grid; grid-template-columns: 200px minmax(0, 1fr); min-height: 100vh; }
+    body { margin: 0; font: 14px/1.45 system-ui, sans-serif; color: var(--ink); display: grid; grid-template-columns: 184px minmax(0, 1fr); min-height: 100vh; }
     a { color: inherit; text-decoration: none; }
-    h1, h2, p, ul { margin: 0; padding: 0; }
-    h1 { font-size: 24px; line-height: 1.2; font-weight: 600; }
+    h1, h2, h3, p, ul { margin: 0; padding: 0; }
+    ul { list-style: none; }
+    h1 { font-size: 28px; line-height: 1.2; font-weight: 600; }
     h2 { font-size: 16px; font-weight: 600; }
+    h3 { font-size: 12px; font-weight: 500; color: var(--muted); }
     .muted { color: var(--muted); }
-    .side { padding: 24px 12px; border-inline-end: 1px solid var(--line); }
+    .num { font-variant-numeric: tabular-nums; }
+    .side { padding: 28px 12px; background: var(--side); color: #fff; }
     .side > b { display: block; font-size: 16px; font-weight: 600; padding: 0 12px 20px; }
-    .side a { display: flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 8px; }
-    .side a:hover, .side [aria-current] { background: #e6e9e9; }
-    main { padding: 24px 32px 48px; max-width: 1080px; }
+    .side a { display: flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 8px; }
+    .side a:hover, .side [aria-current] { background: #235447; }
+    main { padding: 24px 32px 48px; max-width: 1160px; }
     .title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .title h1 { flex: 1; }
-    .btn { font: inherit; font-weight: 500; min-height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: inherit; cursor: pointer; }
+    .btn { font: inherit; font-weight: 500; min-height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--line-strong); background: #fff; color: inherit; cursor: pointer; }
     .btn:hover { background: var(--hover); }
     .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn.primary:hover { background: var(--accent-strong); }
-    .panel { margin-top: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
-    .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 16px 20px 12px; }
-    .kiln { list-style: none; padding: 0 20px 20px; display: grid; gap: 12px; }
-    .kiln li { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; }
-    .shelf { display: flex; align-items: end; gap: 4px; height: 56px; border-bottom: 4px solid #6f787b; }
-    .shelf span { display: grid; place-items: center; min-width: 0; padding: 2px 6px; font-size: 12px; line-height: 1.2; text-align: center; background: var(--piece); border-radius: 4px 4px 0 0; }
-    .shelf .free { align-self: stretch; background: none; color: var(--muted); }
-    .rows { list-style: none; }
-    .rows a, .cols { display: grid; grid-template-columns: 96px minmax(0, 1fr) 80px 168px 8px; gap: 16px; align-items: center; min-height: 48px; padding: 8px 20px; border-top: 1px solid var(--line); }
-    .cols { padding: 0 20px 8px; font-weight: 500; color: var(--muted); }
-    .rows li:last-child a { border-radius: 0 0 11px 11px; }
+    .tonight { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px; margin-top: 24px; }
+    .kiln { padding: 20px 24px 24px; background: var(--kiln); border-radius: 12px; }
+    .level { display: grid; grid-template-columns: 56px minmax(0, 1fr); margin-top: 16px; }
+    .level h3 { padding-top: 66px; }
+    .shelf { display: flex; gap: 12px; }
+    .shelf li { min-width: 0; }
+    .pieces { display: flex; align-items: end; gap: 4px; height: 88px; border-bottom: 5px solid var(--brick); }
+    .pieces svg { min-width: 0; flex: 0 1 auto; }
+    .shelf p { padding-top: 6px; }
+    .free { display: grid; align-items: end; color: var(--muted); }
+    .free::before { content: ""; height: 88px; border-bottom: 5px solid var(--brick); }
+    .foot { fill: var(--foot); }
+    .celadon svg { color: var(--celadon); } .cobalt svg { color: var(--cobalt); } .butter svg { color: var(--butter); }
+    .chun svg { color: var(--chun); } .copper svg { color: var(--copper); } .iron svg { color: var(--iron); }
+    .heat { padding-top: 20px; }
+    .now { margin: 12px 0 0; font-size: 40px; line-height: 1.1; font-weight: 600; }
+    .curve { display: block; width: 100%; height: auto; margin: 16px 0 12px; overflow: visible; }
+    .curve text { font-size: 12px; fill: var(--muted); }
+    .grid { stroke: var(--line); }
+    .plan, .done { fill: none; stroke-width: 2.5; stroke: var(--line-strong); stroke-dasharray: 2 5; stroke-linecap: round; }
+    .done { stroke: var(--accent); stroke-dasharray: none; }
+    .curve circle { fill: var(--accent); }
+    .next { margin-top: 32px; }
+    .rows a, .cols { display: grid; grid-template-columns: 104px minmax(0, 1fr) 80px 176px 12px; gap: 16px; align-items: center; min-height: 52px; padding: 8px 0; border-top: 1px solid var(--line); }
+    .cols { padding: 12px 0 8px; min-height: 0; border: 0; font-weight: 500; color: var(--muted); }
     @media (hover: hover) { .rows a:hover { background: var(--hover); } }
     .rows a:active { background: var(--line); }
-    .rows a::after { content: ""; width: 7px; height: 7px; rotate: 45deg; border: solid var(--muted); border-width: 1.5px 1.5px 0 0; }
-    .over { justify-self: start; font-size: 12px; font-weight: 500; padding: 3px 8px; border-radius: 6px; background: #fbe3dc; color: #86260c; }
-    .num { font-variant-numeric: tabular-nums; }
+    .rows a::after { content: ""; width: 7px; height: 7px; margin-inline-end: 4px; rotate: 45deg; border: solid var(--muted); border-width: 1.5px 1.5px 0 0; }
+    .space { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 152px; }
+    .pips { flex: none; } .pips path { stroke-width: 3; } .on { stroke: var(--accent); } .off { stroke: var(--line); }
+    .over { font-weight: 600; color: var(--warn); }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .side :focus-visible { outline-color: #fff; }
+    @media (max-width: 1040px) { .tonight { grid-template-columns: minmax(0, 1fr); gap: 16px; } .heat { max-width: 440px; } }
     @media (max-width: 860px) {
       body { display: block; }
-      .side { padding: 12px 16px 0; border: 0; border-bottom: 1px solid var(--line); }
+      .side { padding: 12px 16px 0; }
       .side > b { padding: 0 0 4px; }
       .side nav { display: flex; justify-content: space-between; }
       .side a { padding: 0; min-height: 44px; border-radius: 0; }
-      .side a:hover, .side [aria-current] { background: none; box-shadow: inset 0 -2px var(--ink); }
+      .side a:hover, .side [aria-current] { background: none; box-shadow: inset 0 -3px #fff; }
       main { padding: 20px 16px 40px; }
       .title h1 { flex-basis: 100%; margin-bottom: 4px; }
       .btn { min-height: 44px; }
-      .head, .rows a, .cols, .kiln { padding-inline: 16px; }
-      .kiln li { grid-template-columns: 60px minmax(0, 1fr); }
     }
     /* The columns stay while they fit; only a phone stacks them. */
     @media (max-width: 640px) {
+      .kiln { padding: 16px; }
+      .level { display: block; }
+      .level h3 { padding: 0; }
+      .curve text { font-size: 15px; }
+      .next h2 { margin-bottom: 12px; }
       .cols { display: none; }
-      .rows a { grid-template-columns: 96px minmax(0, 1fr) 8px; gap: 2px 12px; min-height: 60px; }
+      .rows a { grid-template-columns: 104px minmax(0, 1fr) 12px; gap: 4px 12px; min-height: 64px; }
       .rows .kilnname { grid-area: 2 / 1; color: var(--muted); }
       .rows .space { grid-area: 2 / 2; }
       .rows a::after { grid-area: 1 / 3 / 3; }
@@ -68,6 +93,14 @@
   </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mug" viewBox="0 0 34 32"><path d="M24 9h3a6 6 0 0 1 0 14h-3" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M2 3h23v22a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="currentColor"/><path class="foot" d="M6 29h15v3H6z"/></symbol>
+    <symbol id="vase" viewBox="0 0 44 64"><path d="M15 2h14v3l-3 10c0 6 16 10 16 26 0 9-5 16-10 20H12C7 57 2 50 2 41c0-16 16-20 16-26L15 5z" fill="currentColor"/><path class="foot" d="M12 61h20v3H12z"/></symbol>
+    <symbol id="bowl" viewBox="0 0 48 26"><path d="M1 2h46c0 13-9 21-17 21H18C10 23 1 15 1 2z" fill="currentColor"/><path class="foot" d="M17 23h14v3H17z"/></symbol>
+    <symbol id="plates" viewBox="0 0 76 30"><path d="M2 2h72l-12 6H14zM2 11h72l-12 6H14zM2 20h72l-12 7H14z" fill="currentColor"/><path class="foot" d="M22 27h32v3H22z"/></symbol>
+    <symbol id="tiles" viewBox="0 0 40 26"><path d="M1 2h11v24H1zM14.500 2h11v24h-11zM28 2h11v24H28z" fill="currentColor"/></symbol>
+    <symbol id="pot" viewBox="0 0 34 40"><path d="M8 2h18v5c5 3 7 8 7 14 0 8-4 13-8 16H9c-4-3-8-8-8-16C1 15 3 10 8 7z" fill="currentColor"/><path class="foot" d="M9 37h16v3H9z"/></symbol>
+  </svg>
   <div class="side">
     <b>KilnFlow</b>
     <nav aria-label="Main">
@@ -81,25 +114,44 @@
       <button class="btn primary" type="button">Book a firing</button>
     </div>
 
-    <section class="panel" aria-labelledby="tonight">
-      <div class="head"><h2 id="tonight">Tonight, glaze firing 211</h2><p class="muted">Kiln A at 1220 °C, 3 of 3 shelves used</p></div>
-      <ul class="kiln">
-        <li><span class="muted">Top</span><div class="shelf">
-          <span style="flex:3;min-height:30px">Ola, 6 mugs</span><span style="flex:4;min-height:44px">Ingrid, vase</span><span style="flex:2;min-height:24px">Teo, tiles</span></div></li>
-        <li><span class="muted">Middle</span><div class="shelf">
-          <span style="flex:5;min-height:38px">Samira, dinner plates</span><span style="flex:3;min-height:34px">Ola, bowls</span></div></li>
-        <li><span class="muted">Bottom</span><div class="shelf">
-          <span style="flex:4;min-height:48px">Beginners' class</span><span class="free" style="flex:3">Free space</span></div></li>
-      </ul>
+    <section class="tonight" aria-label="Tonight">
+      <div class="kiln">
+        <h2>In kiln A tonight, glaze firing 211</h2>
+        <div class="level"><h3>Top</h3><ul class="shelf">
+          <li class="celadon" style="flex:5"><div class="pieces"><svg width="40" height="37" aria-hidden="true"><use href="#mug"/></svg><svg width="40" height="37" aria-hidden="true"><use href="#mug"/></svg><svg width="40" height="37" aria-hidden="true"><use href="#mug"/></svg><svg width="40" height="37" aria-hidden="true"><use href="#mug"/></svg><svg width="40" height="37" aria-hidden="true"><use href="#mug"/></svg></div><p>Ola, 5 mugs</p></li>
+          <li class="cobalt" style="flex:2"><div class="pieces"><svg width="56" height="81" aria-hidden="true"><use href="#vase"/></svg></div><p>Ingrid, vase</p></li>
+          <li class="butter" style="flex:2"><div class="pieces"><svg width="56" height="36" aria-hidden="true"><use href="#tiles"/></svg></div><p>Teo, tiles</p></li>
+        </ul></div>
+        <div class="level"><h3>Middle</h3><ul class="shelf">
+          <li class="chun" style="flex:5"><div class="pieces"><svg width="108" height="42" aria-hidden="true"><use href="#plates"/></svg><svg width="108" height="42" aria-hidden="true"><use href="#plates"/></svg></div><p>Samira, 6 plates</p></li>
+          <li class="copper" style="flex:4"><div class="pieces"><svg width="60" height="32" aria-hidden="true"><use href="#bowl"/></svg><svg width="60" height="32" aria-hidden="true"><use href="#bowl"/></svg><svg width="60" height="32" aria-hidden="true"><use href="#bowl"/></svg></div><p>Ola, 3 bowls</p></li>
+        </ul></div>
+        <div class="level"><h3>Bottom</h3><ul class="shelf">
+          <li class="iron" style="flex:5"><div class="pieces"><svg width="48" height="56" aria-hidden="true"><use href="#pot"/></svg><svg width="48" height="56" aria-hidden="true"><use href="#pot"/></svg><svg width="48" height="56" aria-hidden="true"><use href="#pot"/></svg><svg width="48" height="56" aria-hidden="true"><use href="#pot"/></svg></div><p>Beginners, 4 pots</p></li>
+          <li class="free" style="flex:4"><p>Empty</p></li>
+        </ul></div>
+      </div>
+      <div class="heat">
+        <h2>Heating up</h2>
+        <p class="now num">994 °C</p>
+        <p class="muted">1220 °C at 23:00</p>
+        <svg class="curve" viewBox="0 0 360 190" role="img" aria-label="Temperature from 14:00 today to 10:00 tomorrow. It is 994 °C now, reaches 1220 °C at 23:00 and is cool enough to open at 10:00.">
+          <defs><clipPath id="done"><path d="M0 0H144.1V190H0z"/></clipPath></defs>
+          <path class="grid" d="M44 166.0H352"/><text x="36" y="170.0" text-anchor="end">0</text><path class="grid" d="M44 119.2H352"/><text x="36" y="123.2" text-anchor="end">400</text><path class="grid" d="M44 72.5H352"/><text x="36" y="76.5" text-anchor="end">800</text><path class="grid" d="M44 25.7H352"/><text x="36" y="29.7" text-anchor="end">1200</text><text x="44.0" y="186" text-anchor="start">14:00</text><text x="182.6" y="186" text-anchor="middle">23:00</text><text x="352.0" y="186" text-anchor="end">10:00</text>
+          <path class="plan" d="M44.0 163.7C64.5 141.1 85.1 116.7 105.6 95.8C131.3 69.8 156.9 23.4 182.6 23.4C184.7 23.4 186.7 23.4 188.8 23.4C202.1 23.4 215.5 58.7 228.8 74.8C244.2 93.4 259.6 116.6 275.0 127.4C290.4 138.2 305.8 146.5 321.2 150.8C331.5 153.6 341.7 154.7 352.0 156.6"/><path class="done" clip-path="url(#done)" d="M44.0 163.7C64.5 141.1 85.1 116.7 105.6 95.8C131.3 69.8 156.9 23.4 182.6 23.4C184.7 23.4 186.7 23.4 188.8 23.4C202.1 23.4 215.5 58.7 228.8 74.8C244.2 93.4 259.6 116.6 275.0 127.4C290.4 138.2 305.8 146.5 321.2 150.8C331.5 153.6 341.7 154.7 352.0 156.6"/>
+          <circle cx="144.1" cy="49.8" r="5"/>
+        </svg>
+        <p>Open it from 10:00 on 13 May 2027.</p>
+      </div>
     </section>
 
-    <section class="panel" aria-labelledby="next">
-      <div class="head"><h2 id="next">Next firings</h2></div>
+    <section class="next" aria-labelledby="next">
+      <h2 id="next">Next firings</h2>
       <div class="cols" aria-hidden="true"><span>Date</span><span>Firing</span><span>Kiln</span><span>Space</span></div>
       <ul class="rows">
-        <li><a href="#"><span class="num">13 May 2027</span><span>Bisque 212, 1000 °C</span><span class="kilnname">Kiln B</span><span class="space num">2 of 4 shelves</span></a></li>
-        <li><a href="#"><span class="num">15 May 2027</span><span>Glaze 213, 1220 °C</span><span class="kilnname">Kiln A</span><span class="space over">1 shelf over capacity</span></a></li>
-        <li><a href="#"><span class="num">16 May 2027</span><span>Bisque 214, 1000 °C</span><span class="kilnname">Kiln B</span><span class="space num">1 of 4 shelves</span></a></li>
+        <li><a href="#"><span class="num">13 May 2027</span><span>Bisque 212, 1000 °C</span><span class="kilnname">Kiln B</span><span class="space">2 of 4 shelves<svg class="pips" width="22" height="20" aria-hidden="true"><path class="on" d="M0 18.0h22"/><path class="on" d="M0 12.7h22"/><path class="off" d="M0 7.3h22"/><path class="off" d="M0 2.0h22"/></svg></span></a></li>
+        <li><a href="#"><span class="num">15 May 2027</span><span>Glaze 213, 1220 °C</span><span class="kilnname">Kiln A</span><span class="space"><b class="over">1 shelf too many</b><svg class="pips" width="22" height="20" aria-hidden="true"><path class="on" d="M0 18.0h22"/><path class="on" d="M0 10.0h22"/><path class="on" d="M0 2.0h22"/></svg></span></a></li>
+        <li><a href="#"><span class="num">16 May 2027</span><span>Bisque 214, 1000 °C</span><span class="kilnname">Kiln B</span><span class="space">1 of 4 shelves<svg class="pips" width="22" height="20" aria-hidden="true"><path class="on" d="M0 18.0h22"/><path class="off" d="M0 12.7h22"/><path class="off" d="M0 7.3h22"/><path class="off" d="M0 2.0h22"/></svg></span></a></li>
       </ul>
     </section>
   </main>

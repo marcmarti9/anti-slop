@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import contextlib
-import hashlib
 import http.client
 import importlib.util
 import io
@@ -241,6 +240,13 @@ class DetectorTests(unittest.TestCase):
         self.assertEqual([("gradient", 1)], found("a.tsx", f"<div className={{{second}}} />"))
         self.assertEqual(set(), names("a.tsx", '<i className={cn("a", kind === "italic" && "shadow-[0_1px_2px_#0002]")} />'))
 
+    def test_accents_every_model_picks(self) -> None:
+        for colour, said in (("#7c3aed", True), ("#4f46e5", True), ("#c026d3", True), ("#a63a1b", True), ("#ea580c", True), ("#d97706", True),
+                             ("#0f5c4c", False), ("#1d4ed8", False), ("#b91c1c", False), ("#222222", False)):
+            with self.subTest(colour):
+                self.assertEqual(said, "palette" in names("a.css", ":root { --accent: %s; }" % colour))
+        self.assertEqual(set(), names("a.css", ":root { --warning: #d97706; }"))
+
     def test_line_numbers(self) -> None:
         self.assertEqual([("side-border", 3)],
                          found("a.css", ".a { color: red; }\n\n.b { border-left: 4px solid #f59e0b; }"))
@@ -365,9 +371,11 @@ class SkillTests(unittest.TestCase):
         self.assertEqual(11, len(repos))
         for repo in repos:
             self.assertIn(repo.split("/")[1], credits)
+        notices = (ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
+        self.assertIn("Permission is hereby granted", notices)
         for record in records:
-            data = (ROOT / record["license_path"]).read_bytes().replace(b"\r\n", b"\n")
-            self.assertEqual(record["license_sha256"], hashlib.sha256(data).hexdigest(), record["repo"])
+            line = next((x for x in notices.splitlines() if x.startswith("- ") and record["repo"] in x), "")
+            self.assertRegex(line, r"Copyright .*20\d\d|by Damir Sokolovsky", record["repo"])
 
 
 if __name__ == "__main__":

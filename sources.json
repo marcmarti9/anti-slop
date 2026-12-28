@@ -10,9 +10,7 @@
    "skills/unslop/references/tokens.md",
    "skills/unslop/references/visuals.md",
    "skills/unslop/references/effects.md"
-  ],
-  "license_path": "licenses/heydamir--unslop/LICENSE",
-  "license_sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+  ]
  },
  {
   "repo": "hardikpandya/stop-slop",
@@ -23,9 +21,7 @@
    "SKILL.md",
    "references/phrases.md",
    "references/structures.md"
-  ],
-  "license_path": "licenses/hardikpandya--stop-slop/LICENSE",
-  "license_sha256": "2e2b2beaf41cc0ce28485455a62aed81777cdcdf68702e142427aef1cd720f2c"
+  ]
  },
  {
   "repo": "blader/humanizer",
@@ -34,9 +30,7 @@
   "source_license": "MIT",
   "source_paths": [
    "SKILL.md"
-  ],
-  "license_path": "licenses/blader--humanizer/LICENSE",
-  "license_sha256": "4ac4810254ab36d45419141aeb8e69bf50652cfafe5b2dab947d06d44e5cbf96"
+  ]
  },
  {
   "repo": "Nutlope/hallmark",
@@ -49,9 +43,7 @@
    "skills/hallmark/references/slop-test.md",
    "skills/hallmark/references/copy.md",
    "skills/hallmark/references/microinteractions.md"
-  ],
-  "license_path": "licenses/Nutlope--hallmark/LICENSE",
-  "license_sha256": "06088a8b94598626f27612dea42300154bf7be967c85d9d3eee4490cb056af7d"
+  ]
  },
  {
   "repo": "Leonxlnx/taste-skill",
@@ -60,9 +52,7 @@
   "source_license": "MIT",
   "source_paths": [
    "skills/taste-skill/SKILL.md"
-  ],
-  "license_path": "licenses/Leonxlnx--taste-skill/LICENSE",
-  "license_sha256": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df"
+  ]
  },
  {
   "repo": "Leonxlnx/imagegen-skills",
@@ -71,9 +61,7 @@
   "source_license": "MIT",
   "source_paths": [
    "skills/image-to-code/SKILL.md"
-  ],
-  "license_path": "licenses/Leonxlnx--imagegen-skills/LICENSE",
-  "license_sha256": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df"
+  ]
  },
  {
   "repo": "pbakaus/impeccable",
@@ -82,9 +70,7 @@
   "source_license": "Apache-2.0",
   "source_paths": [
    ".agents/skills/impeccable/SKILL.md"
-  ],
-  "license_path": "licenses/pbakaus--impeccable/LICENSE",
-  "license_sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812"
+  ]
  },
  {
   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
@@ -93,9 +79,7 @@
   "source_license": "MIT",
   "source_paths": [
    ".claude/skills/ui-ux-pro-max/SKILL.md"
-  ],
-  "license_path": "licenses/nextlevelbuilder--ui-ux-pro-max-skill/LICENSE",
-  "license_sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014"
+  ]
  },
  {
   "repo": "Appllama/appllama-skills",
@@ -104,9 +88,7 @@
   "source_license": "MIT",
   "source_paths": [
    "skills/appllama-app-design-skill/SKILL.md"
-  ],
-  "license_path": "licenses/Appllama--appllama-skills/LICENSE",
-  "license_sha256": "14cffee850f5c761273dfc49798cddc96786b4520c23f3ed1da727c334f07476"
+  ]
  },
  {
   "repo": "cathrynlavery/diagram-design",
@@ -115,9 +97,7 @@
   "source_license": "MIT",
   "source_paths": [
    "skills/diagram-design/SKILL.md"
-  ],
-  "license_path": "licenses/cathrynlavery--diagram-design/LICENSE",
-  "license_sha256": "bb7e12e91fecef43024111123ff784cec6c485585561d8b552557c0173b3ed29"
+  ]
  },
  {
   "repo": "gwevans/skills",
@@ -126,8 +106,6 @@
   "source_license": "MIT",
   "source_paths": [
    "skills/deslop-ui/SKILL.md"
-  ],
-  "license_path": "licenses/gwevans--skills/LICENSE",
-  "license_sha256": "185f79c302d9d777ed3378f2ac7bd0b3ac3113a7e1b132de8d072300cd469712"
+  ]
  }
 ]

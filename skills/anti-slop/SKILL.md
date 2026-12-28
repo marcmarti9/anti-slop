@@ -45,9 +45,9 @@ If the screen already passes the final check, say so and stop.
 3. **Delete.** Text, boxes, badges, tiles, duplicated facts. Move functions, never drop them; ask before deleting one (P4).
 4. **Arrange.** What is left: one thing first, related things together, one alignment.
 5. **Rewrite, then restyle, then move.** Words decide sizes, sizes decide layout, motion comes last.
-6. **Critique and delete again.** Render it with real, long, empty and failing data, on a phone and on a laptop. Remove decoration or text that still fails check 3. Repeat on sibling screens.
+6. **Critique.** Render it with real, long, empty and failing data, on a phone and a laptop. Delete what still fails check 3, and check that its character is still there (L7).
 
-For a large redesign, sketch three options that differ in structure, not colour, and let the user choose.
+For a large redesign, sketch three options with different structures and let the user choose.
 
 ## The rules
 
@@ -73,14 +73,14 @@ An id in the pictures is its rule here. `antislop.py example S1` prints the code
 - **S1 No coloured side borders** on cards, alerts, rows or callouts.
 - **S2 No gradients, gradient text, glows, blobs or decorative glass.** Flat surfaces, with no grid pattern behind the content.
 - **S3 As few boxes as possible, never one inside another.** Use space first, then a hairline, then a box. A value never gets its own box inside a group. A border or a shadow, not both.
-- **S4 Colour means something.** Neutrals plus one accent, spent on the main action, the selection or the data. In a list, colour only what needs attention, not each row's icon and label. Do not default to violet, to cream with terracotta, or to black with neon.
+- **S4 Colour means something.** Neutrals plus one accent, spent on the main action, the selection or the data. In a list, colour only what needs attention, not each row's icon and label. No violet, purple or indigo, and no terracotta, orange or rust, unless it suits this project especially well and you can say why: every model reaches for them. Nor cream paper or black with neon.
 - **S5 Emoji are not icons.** One icon set, one size, one stroke, only where the icon helps. Real logos for real brands.
-- **S6 Badges are for exceptions.** If every row has one, none of them is news; the normal value is plain text.
+- **S6 Badges are for exceptions.** If every row has one, none is news; the normal value is plain text.
 - **S7 A dot pulses only if something is live.** Bind it to real state.
 - **S8 One radius scale.** Inner radius is the outer radius minus the padding.
 - **S9 Readable contrast.** 4.5:1 for text, 3:1 for large text, icons and focus. Check it on the real background, in both themes.
 - **S10 Finish what the browser draws.** Thin scrollbar in the project's colours, focus ring, selection, native controls.
-- **S11 Do not draw a photo.** No invented suns, hills or gradients where a product, person or place goes: a real photo, or a neutral gap with an initial, the type's icon or "No photo". Drawings and diagrams that explain something are fine.
+- **S11 Do not draw a photo.** Where a product, person or place goes: a real photo, or a neutral gap with an initial, an icon or "No photo". Drawings that explain something are fine.
 - **S12 A card is for a thing of its own,** one that is opened, moved, compared or bought: a product, a booking, a screen, a dialog. A section, a setting or a list of facts gets space, a title and hairlines. Cards are fine; a page made of them is not. Never a card inside a card.
 
 ### Type
@@ -95,12 +95,12 @@ An id in the pictures is its rule here. `antislop.py example S1` prints the code
 ### Layout
 
 - **L1 One thing first.** The main content or task is visible without scrolling on a laptop.
-- **L2 Distance shows belonging.** A control sits next to what it changes without touching it: 8px at least to a neighbour, 12 or 16 between a header line and what follows. Touching is a rare exception with a reason, and a huge gap is not the cure. Spacing comes from one scale.
+- **L2 Distance shows belonging.** A control sits next to what it changes without touching it: 8px at least to a neighbour, 12 or 16 between a header line and what follows. A huge gap is not the cure. Spacing comes from one scale.
 - **L3 Same things, same size, same line.** One alignment per section; form fields share edges, width, height and gaps. Measure the edges, do not judge by eye. The next screen keeps them too: title, rows and main button in the same place and shape.
 - **L4 Nothing is cut off.** Use the free width before truncating. If a value must be shortened, the full one stays reachable.
 - **L5 Nothing jumps.** Reserve space for images, errors and results. Selecting never changes weight or size.
 - **L6 No stock sections.** Three icon cards, big-number hero, centred everything, a row of KPI tiles.
-- **L7 One part only this product could have,** made from its real content. Taking things away is not enough.
+- **L7 One part only this product could have,** made from its real content, drawn with colour and size. A clean grey screen with no character fails too.
 - **L8 Works from 320px up,** without sideways scrolling, with 44px touch targets.
 - **L9 Every page has the same width.** Changing tab moves neither the content's width nor its left edge. Content that needs the space keeps it: a preview, a wide table or an editor uses the full width, as a written exception. So may a long read.
 
@@ -177,4 +177,4 @@ First, rule by rule. Write one line for every rule that touches the work, with i
 11. Does the script finish with no errors, or with a written reason for each exception?
 12. Did you go through the rules and this list again after the last change?
 
-Report what changed, the rule list, the ledger, the exceptions and what you could not check. Claim it converts better or feels faster only if you measured it.
+Report what changed, the rule list, the ledger, the exceptions and what you could not check. Claim it converts better only if you measured it.
