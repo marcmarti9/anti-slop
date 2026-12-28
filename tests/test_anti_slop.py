@@ -279,7 +279,7 @@ class SkillTests(unittest.TestCase):
         self.page = (SKILL / "examples" / "index.html").read_text(encoding="utf-8")
 
     def test_rule_ids_are_unique(self) -> None:
-        self.assertEqual(63, len(self.rules))
+        self.assertEqual(64, len(self.rules))
         self.assertEqual(len(self.rules), len(set(self.rules)))
 
     def test_references_point_to_real_rules_and_files(self) -> None:
@@ -296,6 +296,7 @@ class SkillTests(unittest.TestCase):
 
     def test_every_example_has_both_sides_and_a_rule(self) -> None:
         ids = [value.split("-")[0] for value in re.findall(r'data-rule="([^"]+)"', self.page)]
+        self.assertIn(f"{len(ids)} pairs from", self.page)
         self.assertGreaterEqual(len(set(ids)), 28)
         self.assertLessEqual(set(ids), set(self.rules))
         self.assertEqual(self.page.count('data-side="before"'), len(ids))
