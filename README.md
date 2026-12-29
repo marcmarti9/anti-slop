@@ -8,6 +8,16 @@ A design and writing skill for coding agents. It builds new screens and pages, a
 
 The same page with the same figures and the same functions. Both are in `skills/anti-slop/examples`, and they work: choose an hour or a run.
 
+The other kinds of work have their own pair, each for a different product:
+
+![Before and after of a brand page, a phone app, a chart, a diagram, a slide and a pickup screen](docs/kinds.webp)
+
+Interface text and emails are there too. All the pages open in a browser and none needs the network.
+
+This one was not made for the README. An agent got this skill and a short brief for an aquarium. The idea of drawing each visitor as a fish was its own, and so were the 3D models:
+
+![An underwater slope with six tanks and 185 fish, one for each person inside, and the feeding times below](docs/aquarium.webp)
+
 ## Install
 
 Copy the folder `skills/anti-slop` into the skills folder of your agent. For Claude Code:

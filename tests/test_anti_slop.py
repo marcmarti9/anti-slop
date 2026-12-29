@@ -301,8 +301,10 @@ class DetectorTests(unittest.TestCase):
         self.assertIn("side-border", names("a.css", css))
 
     def test_exit_codes(self) -> None:
-        self.assertEqual(1, run("check", str(SKILL / "examples" / "screen-before.html")).returncode)
-        self.assertEqual(0, run("check", str(SKILL / "examples" / "screen-after.html")).returncode)
+        whole = sorted((SKILL / "examples").glob("*-*.html"))
+        self.assertEqual(18, len(whole))
+        for path in whole:
+            self.assertEqual(int(path.stem.endswith("-before")), run("check", str(path)).returncode, path.name)
         self.assertEqual(2, run("check", str(SKILL / "no-such-folder")).returncode)
 
 

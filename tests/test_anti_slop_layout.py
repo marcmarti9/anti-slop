@@ -65,7 +65,7 @@ class LayoutTests(unittest.TestCase):
             self.skipTest("no Chrome, Chromium or Edge")
 
     def test_every_after_sample_keeps_the_rules(self) -> None:
-        for name in ("index.html", "screen-after.html"):
+        for name in ("index.html", *(f"{kind}-after.html" for kind in tool.KINDS)):
             with self.subTest(name):
                 found = measure(self.browser, (EXAMPLES / name).read_text(encoding="utf-8"))
                 self.assertEqual([], found, "\n" + "\n".join(found))
@@ -76,7 +76,7 @@ class LayoutTests(unittest.TestCase):
             pictures = tool.draw(self.browser, Path(folder))
             drawn = [rule for name, rules in pictures.items() if re.match(r"examples-\d", name) for rule in rules]
             self.assertEqual(re.findall(r'data-rule="([^"]+)"', page), drawn)
-            self.assertLessEqual({"screen-before.png", "screen-after.png"}, set(pictures))
+            self.assertLessEqual({f"kind-{kind}.png" for kind in tool.KINDS}, set(pictures))
             self.assertEqual(["L5", "B4", "M1", "M4"], pictures["examples-moving.png"][:-1])
             for name in pictures:
                 data = (Path(folder) / name).read_bytes()
