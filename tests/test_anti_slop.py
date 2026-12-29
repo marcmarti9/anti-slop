@@ -57,6 +57,10 @@ class DetectorTests(unittest.TestCase):
         "bounce": ("a.css", ".x { transition: transform .2s cubic-bezier(.34, 1.56, .64, 1); }"),
         "arrow-button": ("a.html", "<button>Book now \u2192</button>"),
         "grid-background": ("a.css", ".hero { background-image: linear-gradient(#ddd 1px, transparent 1px), linear-gradient(90deg, #ddd 1px, transparent 1px); }"),
+        "marquee": ("a.html", "<marquee>Spring sale</marquee>"),
+        "empty-image": ("a.html", '<img alt="Rear wheel" src="">'),
+        "zoom": ("a.html", '<meta name="viewport" content="width=device-width, maximum-scale=1, user-scalable=no">'),
+        "starter": ("a.html", "<title>Vite + React</title>"),
         "vague-error": ("a.html", "<p>Something went wrong.</p>"),
     }
     NEGATIVE = {
@@ -300,7 +304,7 @@ class SkillTests(unittest.TestCase):
         self.page = (SKILL / "examples" / "index.html").read_text(encoding="utf-8")
 
     def test_rule_ids_are_unique(self) -> None:
-        self.assertEqual(73, len(self.rules))
+        self.assertEqual(74, len(self.rules))
         self.assertEqual(len(self.rules), len(set(self.rules)))
 
     def test_references_point_to_real_rules_and_files(self) -> None:
@@ -404,7 +408,7 @@ class SkillTests(unittest.TestCase):
         records = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
         repos = {r["repo"] for r in records}
         credits = (SKILL / "references" / "sources.md").read_text(encoding="utf-8")
-        self.assertEqual(12, len(repos))
+        self.assertEqual(16, len(repos))
         for repo in repos:
             self.assertIn(repo.split("/")[1], credits)
         notices = (ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
