@@ -5,6 +5,7 @@
     python antislop.py check <file or folder>... [--strict] [--json] [--only a,b] [--skip a,b] [--brand]
                                           [--timeout 10]
     python antislop.py example <rule id>          e.g. S1
+    python antislop.py tools                      which design programs are here and how to get the others; installs nothing
     python antislop.py list
 
 Needs only the Python standard library. `start` draws the pictures with an installed Chrome, Chromium or Edge, without
@@ -963,6 +964,35 @@ def start(out: str | None) -> int:
     return 1 if missing else 0
 
 
+def tools() -> int:
+    """Which programs of references/tools.md are on this computer. Installs nothing."""
+    column = {"win32": 4, "darwin": 5}.get(sys.platform, 6)
+    page = (SKILL / "references" / "tools.md").read_text(encoding="utf-8").split("## Programs")[1].split("\n## ")[0]
+    missing = []
+    for row in re.findall(r"^\| (?!Kind|---)(.+) \|$", page, re.M):
+        cells = [x.strip() for x in row.split(" | ")]
+        kind, name, _, command = cells[:4]
+        found = installed(command.strip("`"))
+        print(f"{'here   ' if found else 'missing'}  {kind:21}{name:13}{found or cells[column].strip('`')}")
+        if not found:
+            missing.append(name)
+    print("\nWhat each is for, and what to do without it: references/tools.md. Ask before installing." if missing else "\nAll here.")
+    return 0
+
+
+def installed(command: str) -> str | None:
+    if command == "chrome":
+        return browser()
+    if shutil.which(command):
+        return shutil.which(command)
+    # Installers that do not add themselves to the PATH.
+    places = [Path(os.environ[x]) for x in ("ProgramFiles", "LOCALAPPDATA") if os.environ.get(x)]
+    folders = [(p, f"{name}*/{sub}{command}.exe") for p in places for name in (command, f"{command} Foundation/{command}", f"Programs/{command}") for sub in ("", "bin/")]
+    folders.append((Path("/Applications"), f"{command}.app/Contents/MacOS/{command}"))
+    found = [x for place, pattern in folders if place.is_dir() for x in place.glob(pattern)]
+    return str(sorted(found)[-1]) if found else None
+
+
 def main(argv=None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
@@ -984,7 +1014,10 @@ def main(argv=None) -> int:
     e = sub.add_parser("example", help="print one before/after pair")
     e.add_argument("rule")
     sub.add_parser("list", help="list the checks")
+    sub.add_parser("tools", help="which design programs are on this computer, and how to get the others")
     a = ap.parse_args(argv)
+    if a.cmd == "tools":
+        return tools()
     if a.cmd == "start":
         return start(a.out)
     if a.cmd == "list":

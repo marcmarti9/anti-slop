@@ -19,7 +19,7 @@ Before the first change or finding:
 
 ## Aim for your best work
 
-When you build or redesign, give everything you have. Picture the safe version any model would make, and drop it. Then go wild: find the boldest idea that only this product could carry, big enough to show a friend, and build it with full craft until it works perfectly. A ski resort does not get cards about the mountain; the mountain is the interface (`examples/screen-after.html`). Do not copy that idea: find this product's own. The rules polish it, never shrink it. In a tool, be bold in how the work is shown, not at the cost of speed or clarity.
+When you build or redesign, give everything you have. Picture the safe version any model would make, and drop it. Then go wild: find the boldest idea that only this product could carry, big enough to show a friend, and build it with full craft until it works perfectly. A ski resort does not get cards about the mountain; the mountain is the interface (`examples/screen-after.html`). Do not copy that idea: find this product's own, then the tools it needs ([tools.md](references/tools.md)); offer to install a missing one. The rules polish it, never shrink it. In a tool, be bold in how the work is shown, not at the cost of speed or clarity.
 
 ## Judge before you apply
 
@@ -31,7 +31,7 @@ These rules are general, not a list of forbidden things: following them all can 
 
 Always a fault, everywhere: text that cannot be read or is cut off, broken layout or states, invented facts, a lost function, motion that ignores M5.
 
-Tell the user only what you would defend to its designer: few findings, the most important first, small ones in one line. A rule's number is not a reason. What was chosen on purpose is not a finding.
+Tell the user only what you would defend to its designer: few findings, the most important first, small ones in one line. What was chosen on purpose is not a finding.
 
 ## Who decides
 
@@ -91,7 +91,7 @@ For a large redesign, let the user choose between three sketches whose structure
 - **Y1 Few sizes, clearly apart.** Five to seven in a product, fewer on a page.
 - **Y2 Hierarchy from size and position,** then colour. Two weights. No 800 or 900 headings.
 - **Y3 No italics for emphasis** and no single word in another style.
-- **Y4 Two families at most, chosen for this product,** with icons of the same weight. Nobody chose the default ones.
+- **Y4 Two families at most, chosen for this product,** with icons of the same weight.
 - **Y5 Numbers line up.** Tabular figures, right-aligned in columns.
 - **Y6 Headings fit in two lines, text in 45 to 75 characters.** Nothing readable under 12px.
 
@@ -114,7 +114,7 @@ For a large redesign, let the user choose between three sketches whose structure
 - **B2 One primary button per view,** counting the one in the header. The action that matters most now, so it goes last in its row.
 - **B3 Never a dialog over a dialog.** Prefer doing it in place. Confirm only what cannot be undone; offer Undo for the rest.
 - **B4 One loading state per area,** shaped like the final layout. No chain of skeletons, and no "nothing here" until the answer has arrived.
-- **B5 Reuse the component that exists.** One kind of switch, one kind of menu, one button family.
+- **B5 Reuse the component that exists.** One switch, one menu, one button family.
 - **B6 Every state is designed:** hover, focus, pressed, disabled, loading, empty, error, too much data.
 - **B7 Hide what does not apply, summarise the rest.** Show available things first. A long list shows a few rows and a "Ver más" button that says how many are left. Locked features stay visible, after them. An offer may use colour: one per screen, covering nothing.
 - **B8 Nothing important only on hover.** Filters, tabs and searches live in the address, so they survive a reload, the back button and a shared link.
@@ -124,7 +124,7 @@ For a large redesign, let the user choose between three sketches whose structure
 
 - **M1 Motion shows what is happening.** A file goes into the folder; a row leaves the list. If you cannot say what it depicts, delete it.
 - **M2 Success plays after success.** Wait for the real answer.
-- **M3 Move transform and opacity, name the properties.** Under 300ms, or 600 when it depicts an action (M1). Ease-out, exits quicker.
+- **M3 Move transform and opacity, name the properties.** Under 300ms, or 600 when it depicts an action (M1).
 - **M4 No loops, bounces, hover growth or fade-in on every block.** Loop only while work is running. Content is there on arrival: nothing waits for a scroll to show.
 - **M5 Reduced motion shows the final state at once.** Focus rings never animate.
 - **M6 Nothing playful around money, cancelling, deleting or security.**
@@ -145,7 +145,7 @@ On a screen, both parts apply.
 
 - **T1 Delete text nobody acts on.** Help under every field, sentences that describe the screen, and sentences that only reassure. One line of help at most; anything longer goes behind a (?).
 - **T2 Say each fact once per screen.** A change the screen already shows, such as a switch now on, gets no success message.
-- **T3 Write literally, in the user's words.** One word per concept everywhere. No slogans, sales verbs, AI filler words (listed in references/text.md), internal names, codes or jargon.
+- **T3 Write literally, in the user's words.** One word per concept everywhere. No slogans, sales verbs, AI filler words, internal names, codes or jargon.
 - **T4 Buttons name the action.** Verb plus object: "Delete invoice", "Guardar cambios". The same action keeps the same words in the button, the dialog and the result.
 - **T5 Sentence case, no labels above titles.** No eyebrows, tracked capitals, "01 / 02 / 03" or pills over a headline. Number only steps that happen in that order.
 - **T6 Do not glue values with separators.** No "3 items · Paid · Tuesday". Give each value a column, a line or a gap.
@@ -192,6 +192,7 @@ Web copy, emails, posts, captions, articles, release notes. T3 and T7 to T10 app
 | [motion.md](references/motion.md) | Whether to animate, timings, storytelling |
 | [data.md](references/data.md) | Figures, tables, charts, maps, diagrams |
 | [mobile.md](references/mobile.md) | Phones, touch, moving through an app, iPhone, Android |
+| [tools.md](references/tools.md) | Programs and libraries for each kind of work |
 | [decisions.md](references/decisions.md) | Where sources disagreed and which rule won |
 | [sources.md](references/sources.md) | Credits and licences |
 
