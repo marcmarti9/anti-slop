@@ -2,6 +2,8 @@
 
 A bold idea often needs more than HTML. Choose the idea first, then the tool that makes it real: a mountain needs a 3D render, a tide needs its data, a clip needs a timeline. Nothing here is compulsory, and a small job needs none of it.
 
+3D is one answer, not the mark of good work. Use it when a real place or object is the idea and no photo shows it. If the idea is a figure, a sentence, an order or a movement, a model only makes the page heavier. When the last few pieces were 3D, look first for one that is not.
+
 ## Before installing
 
 1. Run `antislop.py tools`. It says which of these are here already and how to get the others.
@@ -42,10 +44,10 @@ These go into one project, or run once with `npx`. Licences change: read them on
 
 ## Which one for which idea
 
-- **App screen.** The idea is in how the work is shown. Chrome and Playwright to look, and Blender or a photo only if a place or an object is the work itself.
-- **Brand page.** One strong thing: a render, a photo, a film or a piece of type. Blender, FFmpeg, and Motion or GSAP if it moves.
-- **Phone.** The platform's own simulator when there is one: Xcode on a Mac, the Android emulator. Otherwise Playwright with touch, and a real phone before finishing.
-- **Chart, map or diagram.** Try it first with the data on paper. D3 when the shape of the data is the idea.
-- **Motion.** CSS, and FFmpeg to see the frames one by one (`ffmpeg -i clip.webm -vf fps=20 frame-%03d.png`).
-- **Slides and documents.** The format the user will edit. Typst or HTML only if nobody has to edit it.
-- **Text.** No tool writes it better. Vale and LanguageTool catch slips; reading aloud catches the rest.
+- **App screen.** The idea is in how the work is shown. Chrome and Playwright to look, and Blender or a photo only if a place or an object is the work itself. Before and after: `examples/screen-*.html`.
+- **Brand page.** One strong thing: a render, a photo, a film or a piece of type. Blender, FFmpeg, and Motion or GSAP if it moves. Before and after: `examples/page-*.html`.
+- **Phone.** The platform's own simulator when there is one: Xcode on a Mac, the Android emulator. Otherwise Playwright with touch, and a real phone before finishing. Before and after: `examples/phone-*.html`.
+- **Chart, map or diagram.** Try it first with the data on paper. D3 when the shape of the data is the idea. Before and after: `examples/chart-*.html`, `examples/diagram-*.html`.
+- **Motion.** CSS, and FFmpeg to see the frames one by one (`ffmpeg -i clip.webm -vf fps=20 frame-%03d.png`). Before and after: `examples/motion-*.html`.
+- **Slides and documents.** The format the user will edit. Typst or HTML only if nobody has to edit it. Before and after: `examples/slide-*.html`.
+- **Text.** No tool writes it better. Vale and LanguageTool catch slips; reading aloud catches the rest. Before and after: `examples/words-*.html`, `examples/letter-*.html`.

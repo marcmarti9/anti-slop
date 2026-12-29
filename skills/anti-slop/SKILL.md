@@ -19,7 +19,7 @@ Before the first change or finding:
 
 ## Aim for your best work
 
-When you build or redesign, give everything you have. Picture the safe version any model would make, and drop it. Then go wild: find the boldest idea that only this product could carry, big enough to show a friend, and build it with full craft until it works perfectly. A ski resort does not get cards about the mountain; the mountain is the interface (`examples/screen-after.html`). Do not copy that idea: find this product's own, then the tools it needs ([tools.md](references/tools.md)); offer to install a missing one. The rules polish it, never shrink it. In a tool, be bold in how the work is shown, not at the cost of speed or clarity.
+When you build or redesign, give everything you have. Picture the safe version any model would make, and drop it. Then go wild: find the boldest idea that only this product could carry, big enough to show a friend, and build it until it works perfectly. A ski resort does not get cards about the mountain; the mountain is the interface (`examples/screen-after.html`). Find this product's own. 3D is optional: type, colour, data, a photo or one gesture carry an idea just as well ([tools.md](references/tools.md)). The rules polish it, never shrink it. In a tool, be bold in how the work is shown, not at the cost of speed or clarity.
 
 ## Judge before you apply
 

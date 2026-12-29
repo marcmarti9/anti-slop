@@ -99,7 +99,7 @@ CHECKS = {
     "hover-scale": ("M4", WARN, "Grows on hover. Change the colour or surface instead."),
     "reduced-motion": ("M5", WARN, "Motion without a prefers-reduced-motion rule in the scanned files."),
     "unread": ("P1", ERROR, "File not read, so nothing is known about it. Check it by eye."),
-    "ignore": ("P1", ERROR, "An exception needs a known check and a reason: `anti-slop-ignore <check>: <why>`."),
+    "ignore": ("P1", ERROR, "An exception needs a known check and a reason: `anti-slop-ignore <check>: <why>`. A rule with no check, such as M3, takes an ordinary comment."),
 }
 
 # On a brand page these can be the style itself, so `check --brand` leaves them to the eye.
@@ -875,6 +875,11 @@ FREEZE = """<script>for (const demo of document.querySelectorAll('.demo'))
   for (const a of demo.shadowRoot.getAnimations({ subtree: true })) { a.pause(); a.currentTime = 450; }</script>"""
 
 
+KINDS = {"screen": ("app screen", 1280, 1000), "page": ("brand page", 1280, 890), "phone": ("phone", 430, 860), "chart": ("chart", 1280, 820),
+         "diagram": ("diagram", 1280, 900), "motion": ("motion, once it has ended", 1280, 760), "words": ("interface text", 960, 800),
+         "letter": ("email", 760, 860), "slide": ("slide", 1280, 720)}
+
+
 def draw(binary: str, folder: Path) -> dict[str, list[str]]:
     """Pictures of every example, and the rules each one shows."""
     folder.mkdir(parents=True, exist_ok=True)
@@ -912,8 +917,15 @@ def draw(binary: str, folder: Path) -> dict[str, list[str]]:
         jobs.append(("examples-moving.png", variant("moving", f".pair:not({shown}) {{ display: none; }}", FREEZE), SHEET_WIDTH,
                      sum(max(heights[ids.index(x)] for x in moving[i:i + 2]) + 40 for i in range(0, len(moving), 2)) + 8,
                      [*moving, "caught half-way through the movement"]))
-        for name in ("screen-before", "screen-after"):
-            jobs.append((f"{name}.png", SKILL / "examples" / f"{name}.html", 1280, 1000, ["the whole method on one screen"]))
+        # A whole piece of each kind of work, before and after side by side in one picture.
+        for kind, (what, wide, high) in KINDS.items():
+            scale = min(1, 960 / wide)
+            frames = "".join(f'<iframe src="{(SKILL / "examples" / f"{kind}-{side}.html").as_uri()}" scrolling="no" style="border:0;width:{wide}px;height:{high}px;'
+                             f'position:absolute;top:0;left:{left}px;transform-origin:0 0;transform:scale({scale})"></iframe>'
+                             for side, left in (("before", 0), ("after", round(wide * scale) + 20)))
+            both = Path(work) / f"kind-{kind}.html"
+            both.write_text(f'<!doctype html><body style="margin:0;background:#888">{frames}', encoding="utf-8")
+            jobs.append((f"kind-{kind}.png", both, round(wide * scale) * 2 + 20, round(high * scale), [what]))
 
         def shoot(job):
             name, source, width, height, _ = job
