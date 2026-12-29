@@ -61,6 +61,12 @@ class DetectorTests(unittest.TestCase):
         "empty-image": ("a.html", '<img alt="Rear wheel" src="">'),
         "zoom": ("a.html", '<meta name="viewport" content="width=device-width, maximum-scale=1, user-scalable=no">'),
         "starter": ("a.html", "<title>Vite + React</title>"),
+        "tiny-text": ("a.css", ".x { font-size: 10px; }"),
+        "tight-text": ("a.css", ".x { letter-spacing: -.06em; }"),
+        "justified": ("a.css", ".x { text-align: justify; }"),
+        "border-shadow": ("a.css", ".card { border: 1px solid #ddd; box-shadow: 0 12px 32px rgb(0 0 0 / .1); }"),
+        "stripes": ("a.css", ".x { background: repeating-linear-gradient(45deg, #eee 0 8px, #fff 8px 16px); }"),
+        "hype-maybe": ("a.html", "<p>Streamline your repairs</p>"),
         "vague-error": ("a.html", "<p>Something went wrong.</p>"),
     }
     NEGATIVE = {
@@ -68,6 +74,9 @@ class DetectorTests(unittest.TestCase):
         "a positioned caret": ("a.css", ".tip::after { position: absolute; border-left: 6px solid #0b6b5d; }"),
         "a spread ring": ("a.css", ".x { box-shadow: 0 0 0 8px #0b6b5d; }"),
         "a neutral shadow": ("a.css", ".x { box-shadow: 0 4px 16px rgb(0 0 0 / .16); }"),
+        "a menu that floats": ("a.css", ".menu { border: 1px solid #ddd; box-shadow: 0 12px 32px rgb(0 0 0 / .1); }"),
+        "a neutral scrim": ("a.css", ".x { background: radial-gradient(#000, transparent); }"),
+        "one real no": ("a.html", "<p>There is no lift. Use the ramp.</p>"),
         "a skeleton": ("a.css", ".skeleton { animation: pulse 1s infinite; }\n@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }"),
         "a modifier class and a flag": ("a.html", '<p class="card card--big">Use --strict</p>'),
         "a button that names the action": ("a.html", "<button>Send quote</button>"),
