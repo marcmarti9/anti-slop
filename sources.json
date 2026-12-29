@@ -1,8 +1,8 @@
 [
  {
   "repo": "heydamir/unslop",
-  "revision": "4652254daff586ff4739849395a127b56f7f8cc7",
-  "inspected_on": "2026-12-25",
+  "revision": "86c7e48a902b3ebab404a79489efdf16ae068773",
+  "inspected_on": "2026-12-29",
   "source_license": "CC-BY-4.0",
   "source_paths": [
    "skills/unslop/SKILL.md",
@@ -34,15 +34,22 @@
  },
  {
   "repo": "Nutlope/hallmark",
-  "revision": "13ac0ec7e148655948100b6396439e481361d690",
-  "inspected_on": "2026-12-25",
+  "revision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+  "inspected_on": "2026-12-29",
   "source_license": "MIT",
   "source_paths": [
    "skills/hallmark/SKILL.md",
-   "skills/hallmark/references/anti-patterns.md",
-   "skills/hallmark/references/slop-test.md",
-   "skills/hallmark/references/copy.md",
-   "skills/hallmark/references/microinteractions.md"
+   "skills/hallmark/references/gates.md",
+   "skills/hallmark/references/craft.md",
+   "skills/hallmark/references/anatomy.md",
+   "skills/hallmark/references/patterns.md",
+   "skills/hallmark/references/layout.md",
+   "skills/hallmark/references/imagery.md",
+   "skills/hallmark/references/interaction-and-states.md",
+   "skills/hallmark/references/redesign.md",
+   "skills/hallmark/references/dark-mode.md",
+   "skills/hallmark/references/data-viz.md",
+   "skills/hallmark/references/brand-truth.md"
   ]
  },
  {
@@ -65,11 +72,20 @@
  },
  {
   "repo": "pbakaus/impeccable",
-  "revision": "8644175285360c166e57b1e35ecadfbc85ff5209",
-  "inspected_on": "2026-12-25",
+  "revision": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad",
+  "inspected_on": "2026-12-29",
   "source_license": "Apache-2.0",
   "source_paths": [
-   ".agents/skills/impeccable/SKILL.md"
+   ".agents/skills/impeccable/SKILL.md",
+   ".agents/skills/impeccable/reference/new-work.md",
+   ".agents/skills/impeccable/reference/critique-rubric.md",
+   ".agents/skills/impeccable/reference/craft-floor.md",
+   ".agents/skills/impeccable/reference/harden.md",
+   ".agents/skills/impeccable/reference/adapt.md",
+   ".agents/skills/impeccable/reference/clarify.md",
+   ".agents/skills/impeccable/reference/colorize.md",
+   ".agents/skills/impeccable/reference/typeset.md",
+   ".agents/skills/impeccable/reference/operate.md"
   ]
  },
  {
@@ -101,8 +117,8 @@
  },
  {
   "repo": "gwevans/skills",
-  "revision": "0215c2b578d84263fdcf993e3200d635beeb04e6",
-  "inspected_on": "2026-12-28",
+  "revision": "2eed0ee47cc1e4589e5b97510f3ddd85b7001b61",
+  "inspected_on": "2026-12-29",
   "source_license": "MIT",
   "source_paths": [
    "skills/deslop-ui/SKILL.md"
@@ -116,6 +132,47 @@
   "source_paths": [
    "skills/ig-human/SKILL.md",
    "skills/ig-human/slop.json"
+  ]
+ },
+ {
+  "repo": "rileycx/better-microcopy",
+  "revision": "f9b2acd00367720aee73ebc77cc2619f1fd75f0e",
+  "inspected_on": "2026-12-29",
+  "source_license": "0BSD",
+  "source_paths": [
+   "skills/better-microcopy/SKILL.md"
+  ]
+ },
+ {
+  "repo": "una/unslop-ui",
+  "revision": "c8b18b584a1af490132067fb710a87f09b183c40",
+  "inspected_on": "2026-12-29",
+  "source_license": "MIT",
+  "source_paths": [
+   "skills/unslop-ui/SKILL.md"
+  ]
+ },
+ {
+  "repo": "felipebasurto/unslop-ui",
+  "revision": "073666a5afcfdf64d9ad890cbc4ed2d7681a3594",
+  "inspected_on": "2026-12-29",
+  "source_license": "MIT",
+  "source_paths": [
+   "skills/unslop-ui/SKILL.md",
+   "skills/unslop-ui/references/details.md",
+   "skills/unslop-ui/references/taste.md"
+  ]
+ },
+ {
+  "repo": "erkamyaman/unslop-anything",
+  "revision": "b90cf6c2d6eb9bb9c760b39216aeb4a956a2875e",
+  "inspected_on": "2026-12-29",
+  "source_license": "MIT",
+  "source_paths": [
+   "skills/unslop-anything/reference/tells.md",
+   "skills/unslop-anything/reference/web.md",
+   "skills/unslop-anything/reference/treatment.md",
+   "skills/unslop-anything/reference/vocabulary.md"
   ]
  }
 ]

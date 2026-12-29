@@ -14,6 +14,9 @@ The text, code and examples of `skills/anti-slop` are licensed under Apache-2.0.
 - [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design). Copyright (c) 2025 Cathryn Lavery
 - [gwevans/skills](https://github.com/gwevans/skills). Copyright (c) 2026 Grant Evans
 - [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill). Copyright (c) 2026 Jake Schincariol
+- [una/unslop-ui](https://github.com/una/unslop-ui). Copyright (c) 2026 Una Kravets
+- [felipebasurto/unslop-ui](https://github.com/felipebasurto/unslop-ui). Copyright (c) 2026 Felipe Basurto
+- [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything). Copyright (c) 2026 Erkam Yaman
 
 > Permission is hereby granted, free of charge, to any person obtaining a copy
 > of this software and associated documentation files (the "Software"), to deal
@@ -37,6 +40,10 @@ The text, code and examples of `skills/anti-slop` are licensed under Apache-2.0.
 
 - [pbakaus/impeccable](https://github.com/pbakaus/impeccable). Copyright 2025 Paul Bakaus. The licence is the one in [LICENSE](LICENSE). Its own notice credits ehmo's [platform-design-skills](https://github.com/ehmo/platform-design-skills) (MIT) for its iOS and Android references.
 
+## 0BSD
+
+- [rileycx/better-microcopy](https://github.com/rileycx/better-microcopy). Copyright (C) 2026 by Riley Hennigh. The licence asks for no notice; this is a credit.
+
 ## CC BY 4.0
 
 - [Unslop](https://heydamir.design/unslop) ([heydamir/unslop](https://github.com/heydamir/unslop)), by Damir Sokolovsky. Adapted, with changes, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -44,3 +51,7 @@ The text, code and examples of `skills/anti-slop` are licensed under Apache-2.0.
 ## Ideas only
 
 The videos "How to unslop your UI" by `@gkurttech` publish no licence. Only general ideas were used, in new words, and nothing was copied.
+
+[febbhav/signs-of-ai-design](https://github.com/febbhav/signs-of-ai-design), by Febian, is CC BY-SA 4.0. It was read for ideas and none of its text is included or adapted.
+
+The company logos in the examples come from [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0 1.0). They are trademarks of their owners and only identify them.

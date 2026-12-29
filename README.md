@@ -1,6 +1,6 @@
 # Marc's anti-slop
 
-A skill for coding agents that removes what makes work look or sound machine-made. It has two parts, design (screens, layout, colour, motion, data) and copy (interface text, web copy, emails, posts, articles), with 73 rules, drawn before and after examples, wording in English and Spanish, and a script that finds the mechanical signs.
+A skill for coding agents that removes what makes work look or sound machine-made. It has two parts, design (screens, layout, colour, motion, data) and copy (interface text, web copy, emails, posts, articles), with 74 rules, drawn before and after examples, wording in English and Spanish, and a script that finds the mechanical signs.
 
 | Before | After |
 | --- | --- |
