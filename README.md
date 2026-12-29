@@ -29,6 +29,7 @@ The script also works alone. It needs Python 3.10 or later, and Chrome, Edge or 
 python skills/anti-slop/scripts/antislop.py check src/
 python skills/anti-slop/scripts/antislop.py check email.md
 python skills/anti-slop/scripts/antislop.py check --brand site/
+python skills/anti-slop/scripts/antislop.py tools
 python skills/anti-slop/scripts/antislop.py start
 ```
 

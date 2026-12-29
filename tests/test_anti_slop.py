@@ -316,6 +316,19 @@ class SkillTests(unittest.TestCase):
         self.assertEqual(74, len(self.rules))
         self.assertEqual(len(self.rules), len(set(self.rules)))
 
+    def test_tools_are_listed_and_never_installed(self) -> None:
+        shown = run("tools")
+        self.assertEqual(0, shown.returncode, shown.stderr)
+        page = (SKILL / "references" / "tools.md").read_text(encoding="utf-8")
+        rows = [x for x in page.split("## Programs")[1].split("\n## ")[0].splitlines() if x.startswith("| ")][2:]
+        self.assertGreater(len(rows), 5)
+        for row in rows:
+            cells = [x.strip() for x in row.strip("|").split(" | ")]
+            self.assertEqual(8, len(cells), row)
+            self.assertTrue(all(cells), row)  # every tool says how to get it and what to do without it
+            self.assertRegex(shown.stdout, rf"(?m)^(here|missing) .*{re.escape(cells[1])}")
+        self.assertIn("Install only after a yes", page)
+
     def test_references_point_to_real_rules_and_files(self) -> None:
         for path in SKILL.rglob("*.md"):
             text = path.read_text(encoding="utf-8")
