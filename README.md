@@ -1,6 +1,6 @@
 # Marc's anti-slop
 
-A skill for coding agents that removes what makes work look or sound machine-made. It has two parts, design (screens, layout, colour, motion, data) and copy (interface text, web copy, emails, posts, articles), with 74 rules, drawn before and after examples, wording in English and Spanish, and a script that finds the mechanical signs.
+A design and writing skill for coding agents. It builds new screens and pages, and removes what makes existing ones look or sound machine-made. It has two parts, design (websites, apps, layout, colour, motion, charts, diagrams) and copy (interface text, web copy, emails, posts, articles), with 74 rules, drawn before and after examples, wording in English and Spanish, and a script that finds the mechanical signs.
 
 | Before | After |
 | --- | --- |
@@ -39,6 +39,10 @@ Rules are in `skills/anti-slop/SKILL.md` and examples in `skills/anti-slop/examp
 ```sh
 python -m unittest discover -s tests
 ```
+
+## Where it comes from
+
+Written after reading these, with their guidance chosen, merged and changed: [Unslop](https://github.com/heydamir/unslop), [stop-slop](https://github.com/hardikpandya/stop-slop), [humanizer](https://github.com/blader/humanizer), [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill), [hallmark](https://github.com/Nutlope/hallmark), [taste-skill](https://github.com/Leonxlnx/taste-skill), [imagegen-skills](https://github.com/Leonxlnx/imagegen-skills), [impeccable](https://github.com/pbakaus/impeccable), [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [appllama-skills](https://github.com/Appllama/appllama-skills), [diagram-design](https://github.com/cathrynlavery/diagram-design), [deslop-ui](https://github.com/gwevans/skills), [better-microcopy](https://github.com/rileycx/better-microcopy), unslop-ui by [Una Kravets](https://github.com/una/unslop-ui) and by [Felipe Basurto](https://github.com/felipebasurto/unslop-ui), [unslop-anything](https://github.com/erkamyaman/unslop-anything), [signs-of-ai-design](https://github.com/febbhav/signs-of-ai-design) and the videos of `@gkurttech`. What each one gave is in [sources.md](skills/anti-slop/references/sources.md).
 
 ## Licence
 

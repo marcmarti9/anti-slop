@@ -54,4 +54,6 @@ The videos "How to unslop your UI" by `@gkurttech` publish no licence. Only gene
 
 [febbhav/signs-of-ai-design](https://github.com/febbhav/signs-of-ai-design), by Febian, is CC BY-SA 4.0. It was read for ideas and none of its text is included or adapted.
 
+The general points of a silent clip about refining an interface, brought by the owner without its author, were used the same way.
+
 The company logos in the examples come from [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0 1.0). They are trademarks of their owners and only identify them.
