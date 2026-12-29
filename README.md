@@ -4,7 +4,9 @@ A design and writing skill for coding agents. It builds new screens and pages, a
 
 | Before | After |
 | --- | --- |
-| ![A crowded dashboard with a violet gradient, badges and boxes](docs/before.png) | ![The same screen: the kiln shelf by shelf, each piece a 3D render in its own glaze, and the heat curve](docs/after.png) |
+| ![A ski resort page as a generic dashboard: violet gradient, emoji, equal cards and a badge on every row](docs/before.png) | ![The same page: a 3D mountain with the runs and lifts drawn on its relief and 38 cm of new snow standing behind the peaks](docs/after.webp) |
+
+The same page with the same figures and the same functions. Both are in `skills/anti-slop/examples`, and they work: choose an hour or a run.
 
 ## Install
 
