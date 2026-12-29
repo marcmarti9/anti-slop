@@ -6,9 +6,9 @@ A design and writing skill for coding agents. It builds new screens and pages, a
 | --- | --- |
 | ![A ski resort page as a generic dashboard: violet gradient, emoji, equal cards and a badge on every row](docs/before.png) | ![The same page: a 3D mountain with the runs and lifts drawn on its relief and 38 cm of new snow standing behind the peaks](docs/after.webp) |
 
-The same page with the same figures and the same functions. Both are in `skills/anti-slop/examples`, and they work: choose an hour or a run.
+The same page with the same figures and the same functions. The "before" was written on purpose with the habits this skill removes. It shows the rules at work and is not a measured test of an agent without the skill. Both are in `skills/anti-slop/examples`, and they work: choose an hour or a run.
 
-The other kinds of work have their own pair, each for a different product:
+The other kinds of work have their own pair, made in the same way, each for a different product:
 
 ![Before and after of a brand page, a phone app, a chart, a diagram, a slide and a pickup screen](docs/kinds.webp)
 
