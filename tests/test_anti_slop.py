@@ -369,8 +369,12 @@ class SkillTests(unittest.TestCase):
     def test_the_reader_starts_by_reading_it_whole_and_looking_at_the_examples(self) -> None:
         sections = re.split(r"^## ", self.text, flags=re.M)
         self.assertTrue(sections[1].startswith("Before you start\n"), "it comes before everything else")
-        for part in ("scripts/antislop.py start", "Read this file to the end", "every reference that fits the job",
-                     "Open and look at every picture", "for each picture, the pair", "does not count", "the latest", "say it now, before starting"):
+        first = sections[0].split("# Marc's anti-slop\n")[1].strip()
+        self.assertTrue(first.startswith("**Read the whole skill before doing anything"), "the first line says to read it all")
+        self.assertIn("every file in `references/`", first)
+        self.assertNotIn("fits the job", self.text, "nobody chooses what to skip")
+        for part in ("scripts/antislop.py start", "one rule for this job from the end of each file",
+                     "Open and look at every picture", "for each picture, the pair", "does not count", "the latest", "Say now what you could not read or see"):
             with self.subTest(part):
                 self.assertIn(part, sections[1])
         description = re.search(r"^description: (.*)$", self.text, re.M)[1]
