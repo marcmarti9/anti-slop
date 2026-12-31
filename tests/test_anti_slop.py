@@ -304,7 +304,8 @@ class DetectorTests(unittest.TestCase):
         whole = sorted((SKILL / "examples").glob("*-*.html"))
         self.assertEqual(18, len(whole))
         for path in whole:
-            self.assertEqual(int(path.stem.endswith("-before")), run("check", str(path)).returncode, path.name)
+            self.assertEqual(0, run("check", str(path)).returncode, path.name)
+        self.assertEqual(1, run("check", str(SKILL / "examples" / "index.html"), "--all").returncode)
         self.assertEqual(2, run("check", str(SKILL / "no-such-folder")).returncode)
 
 
@@ -359,7 +360,14 @@ class SkillTests(unittest.TestCase):
     def test_examples_need_no_network(self) -> None:
         for path in (SKILL / "examples").glob("*.html"):
             text = path.read_text(encoding="utf-8")
-            self.assertNotRegex(text, r"https?://|@import|<link|src=(?![\"']data:)", path.name)
+            text = re.sub(r"data:[^\"')]{200,}", "data:", text)
+            self.assertNotRegex(text, r"""@import|<link(?![^>]*href=["']data:)|(src|srcset|poster)=["']?(https?:|//|[\w./-]+\.\w+)|url\(["']?(https?:|//)|fetch\(""", path.name)
+
+    def test_the_ledger_names_every_whole_piece(self) -> None:
+        ledger = (SKILL / "examples" / "ledger.md").read_text(encoding="utf-8")
+        kinds = {path.stem.rsplit("-", 1)[0] for path in (SKILL / "examples").glob("*-*.html")}
+        self.assertEqual(kinds, set(re.findall(r"^\| `(\w+)` \|", ledger, re.M)))
+        self.assertEqual(kinds, set(re.findall(r"^\*\*(\w+)\.\*\* ", ledger, re.M)), "a brief each")
 
     def test_the_skill_passes_its_own_check(self) -> None:
         clean = run("check", str(SKILL / "examples" / "index.html"), "--strict")
