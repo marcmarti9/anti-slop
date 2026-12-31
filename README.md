@@ -1,22 +1,24 @@
 # Marc's anti-slop
 
-A design and writing skill for coding agents. It builds new screens and pages, and removes what makes existing ones look or sound machine-made. It has two parts, design (websites, apps, layout, colour, motion, charts, diagrams) and copy (interface text, web copy, emails, posts, articles), with 74 rules, drawn before and after examples, wording in English and Spanish, and a script that finds the mechanical signs.
+A design and writing skill for coding agents. It builds new screens and pages, and removes what makes existing ones look or sound machine-made. It has two parts, design (websites, apps, layout, colour, motion, charts, diagrams) and copy (interface text, web copy, emails, posts, articles), with 74 rules, before and after examples, wording in English and Spanish, and a script that finds the mechanical signs.
 
-| Before | After |
+![The same bakery page twice. Left: a drawn tile oven with the name and a button to order. Right: photos of each bread on a blue counter, with price and the days it is baked](docs/bakery.webp)
+
+Left, without the skill. Right, with it. The same model (Claude Opus 5.6) got the same brief, had one attempt each time, and nothing was corrected afterwards. The one without had no instructions of any kind.
+
+We did nine jobs this way. In our opinion the skill won four, three were a tie, and the model alone won two:
+
+| | Jobs |
 | --- | --- |
-| ![A ski resort page as a generic dashboard: violet gradient, emoji, equal cards and a badge on every row](docs/before.png) | ![The same page: a 3D mountain with the runs and lifts drawn on its relief and 38 cm of new snow standing behind the peaks](docs/after.webp) |
+| Better with the skill | Brand page, phone app, slide, interface text (by little) |
+| Tie | App screen, animation, email |
+| Better without it | Chart and diagram: the skill drew one mark for each person or phone, and that was harder to read. It now has rules against it |
 
-The same page with the same figures and the same functions. The "before" was written on purpose with the habits this skill removes. It shows the rules at work and is not a measured test of an agent without the skill. Both are in `skills/anti-slop/examples`, and they work: choose an hour or a run.
+With the skill it took from one and a half to eight times as long: between 2 and 17 minutes, instead of 1 to 7. The bakery was chosen for this comparison after seeing the version with the skill, so it is not a blind choice. The briefs, the times and what was not equal are in [the ledger](skills/anti-slop/examples/ledger.md).
 
-The other kinds of work have their own pair, made in the same way, each for a different product:
+![The other eight pairs: observatory, freezers slide, pool chart, repairs diagram, car park, documents for a flat, garden app and swimming school email](docs/pairs.webp)
 
-![Before and after of a brand page, a phone app, a chart, a diagram, a slide and a pickup screen](docs/kinds.webp)
-
-Interface text and emails are there too. All the pages open in a browser and none needs the network.
-
-This one was not made for the README. An agent got this skill and a short brief for an aquarium. The idea of drawing each visitor as a fish was its own, and so were the 3D models:
-
-![An underwater slope with six tanks and 185 fish, one for each person inside, and the feeding times below](docs/aquarium.webp)
+All the pages are in `skills/anti-slop/examples`. They open in a browser and none needs the network. Their photos keep their own licences, listed in [sources.md](skills/anti-slop/references/sources.md).
 
 ## Install
 
