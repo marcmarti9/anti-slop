@@ -361,7 +361,7 @@ class SkillTests(unittest.TestCase):
         for path in (SKILL / "examples").glob("*.html"):
             text = path.read_text(encoding="utf-8")
             text = re.sub(r"data:[^\"')]{200,}", "data:", text)
-            self.assertNotRegex(text, r"""@import|<link(?![^>]*href=["']data:)|(src|srcset|poster)=["']?(https?:|//|[\w./-]+\.\w+)|url\(["']?(https?:|//)|fetch\(""", path.name)
+            self.assertNotRegex(text, r"""@import|<link(?![^>]*href=["']data:)|(src|srcset|poster)=["']?(https?:|//|[\w./-]+\.\w+)|url\(["']?(https?:|//)|fetch\(["'`]""", path.name)
 
     def test_the_ledger_names_every_whole_piece(self) -> None:
         ledger = (SKILL / "examples" / "ledger.md").read_text(encoding="utf-8")

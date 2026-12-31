@@ -2,23 +2,21 @@
 
 A design and writing skill for coding agents. It builds new screens and pages, and removes what makes existing ones look or sound machine-made. It has two parts, design (websites, apps, layout, colour, motion, charts, diagrams) and copy (interface text, web copy, emails, posts, articles), with 74 rules, before and after examples, wording in English and Spanish, and a script that finds the mechanical signs.
 
-![The same bakery page twice. Left: a drawn tile oven with the name and a button to order. Right: photos of each bread on a blue counter, with price and the days it is baked](docs/bakery.webp)
+![The same garden app twice. Left: small repeated drawings of each crop. Right: a photo of each crop on its soil, and what to do today](docs/garden.webp)
 
-Left, without the skill. Right, with it. The same model (Claude Opus 5.6) got the same brief, had one attempt each time, and nothing was corrected afterwards. The one without had no instructions of any kind.
+The same model with the same brief: without the skill on the left, with it on the right. Neither was touched up.
 
-We did nine jobs this way. In our opinion the skill won four, three were a tie, and the model alone won two:
+We did nine jobs this way, to see what it really adds:
 
 | | Jobs |
 | --- | --- |
-| Better with the skill | Brand page, phone app, slide, interface text (by little) |
-| Tie | App screen, animation, email |
-| Better without it | Chart and diagram: the skill drew one mark for each person or phone, and that was harder to read. It now has rules against it |
+| Better with the skill | Phone app, chart, slide, interface text |
+| Tie | App screen, diagram, animation, email |
+| Better without it | Brand page |
 
-With the skill it took from one and a half to eight times as long: between 2 and 17 minutes, instead of 1 to 7. The bakery was chosen for this comparison after seeing the version with the skill, so it is not a blind choice. The briefs, the times and what was not equal are in [the ledger](skills/anti-slop/examples/ledger.md).
+![The other eight pairs: bakery, freezers slide, observatory, pool chart, repairs diagram, car park, documents for a flat and swimming school email](docs/pairs.webp)
 
-![The other eight pairs: observatory, freezers slide, pool chart, repairs diagram, car park, documents for a flat, garden app and swimming school email](docs/pairs.webp)
-
-All the pages are in `skills/anti-slop/examples`. They open in a browser and none needs the network. Their photos keep their own licences, listed in [sources.md](skills/anti-slop/references/sources.md).
+The pages are in `skills/anti-slop/examples` and open in a browser without a network. The briefs, times and reasons are in [the ledger](skills/anti-slop/examples/ledger.md). Photos keep their own licences, listed in [sources.md](skills/anti-slop/references/sources.md).
 
 ## Install
 
