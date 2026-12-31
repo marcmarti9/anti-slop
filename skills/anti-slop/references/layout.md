@@ -165,7 +165,17 @@ The most common fault of a prototype is its own notes on the screen: "to be conf
 
 A page that presents a company, a person or a product may be loud. Floating shapes, a different colour per section, letters that fill the screen and movement on touch are fine when they repeat with one idea behind them: the same family of shapes, the same few colours, the same way of moving. That is a style. Slop is the same decoration dropped in with no link to anything else on the page.
 
-Improve it from inside its style:
+Building one from nothing, in this order:
+
+1. **Write the house in three lines** before any part of the page: what the place is made of, how the trade looks and sounds, and what only this one has (its year, its people, its street, an odd rule). Only from what you were given; what you add is style, not facts.
+2. **Choose one world and stay in it.** A material or a way of printing that the trade already has: a painted sign, a ticket, a tile, a label, a chalk mark. The lettering, the borders, the list and the footer all come from it, not only the first screen.
+3. **The first screen is the house, not its stock.** One large piece, about half of the screen or more, with the name big, one hard fact and one or two buttons. The row of products with prices, the calendar and the form start below it. If the first screen could be the ordering screen of an app, start again.
+4. **The large piece is a scene, not a row of objects.** Things are where they live, with depth, light and something cut by the edge. A real photo of such a scene, when there is a good one; if not, a rich illustration in the world of step 2 is better than several loose photos stuck on a colour.
+5. **Then the functions,** as easy as in any tool, dressed in the same world.
+
+Test: cover the name. Can someone still tell the trade, and that this is not the one across the street?
+
+Improving one that exists, from inside its style:
 
 - Keep the shapes and the colour. Move the one that crosses a word, fix the contrast that fails, drop the size that is nearly another size.
 - Loops are slow, use transform, stop with reduced motion and never sit behind text being read.
