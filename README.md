@@ -2,11 +2,21 @@
 
 A design and writing skill for coding agents. It builds new screens and pages, and removes what makes existing ones look or sound machine-made. It has two parts, design (websites, apps, layout, colour, motion, charts, diagrams) and copy (interface text, web copy, emails, posts, articles), with 74 rules, before and after examples, wording in English and Spanish, and a script that finds the mechanical signs.
 
-![The same garden app twice. Left: small repeated drawings of each crop. Right: a photo of each crop on its soil, and what to do today](docs/garden.webp)
+The same model with the same request, without the skill on the left and with it on the right. Nothing was touched up. Each request was one sentence, plus where to leave the file and that nobody could answer questions.
 
-The same model with the same brief: without the skill on the left, with it on the right. Neither was touched up.
+> Make a web page for my violin workshop, Casa Oriol.
 
-We did nine jobs this way, to see what it really adds:
+![Left: a flat drawing of a violin on yellow. Right: a photo of a real violin under a very large name, with buttons that play each string](docs/violins.webp)
+
+> Make a web page for my mountain hut, Refugi del Llop.
+
+![Left: a simple drawing of a mountain shaped like a sleeping wolf. Right: a photo of a wolf's trail crossing blue snow beside the name](docs/hut.webp)
+
+> Make a web page for my ice cream shop by the harbour, Gelats Mar.
+
+![Left: a flat drawing of a cone with three scoops. Right: nine ice lollies on blue boards, each with the signal flag boats use for a letter, spelling Gelats Mar](docs/ice-cream.webp)
+
+With a long and detailed request the model alone does much better, and the difference is smaller. We did nine more jobs that way:
 
 | | Jobs |
 | --- | --- |
@@ -14,9 +24,9 @@ We did nine jobs this way, to see what it really adds:
 | Tie | App screen, diagram, animation, email |
 | Better without it | Brand page |
 
-![The other eight pairs: bakery, freezers slide, observatory, pool chart, repairs diagram, car park, documents for a flat and swimming school email](docs/pairs.webp)
+![The nine pairs: garden app, bakery, freezers slide, observatory, pool chart, repairs diagram, car park, documents for a flat and swimming school email](docs/pairs.webp)
 
-The pages are in `skills/anti-slop/examples` and open in a browser without a network. The briefs, times and reasons are in [the ledger](skills/anti-slop/examples/ledger.md). Photos keep their own licences, listed in [sources.md](skills/anti-slop/references/sources.md).
+These nine are in `skills/anti-slop/examples` and open in a browser without a network. The briefs, times and reasons are in [the ledger](skills/anti-slop/examples/ledger.md). Photos keep their own licences, listed in [sources.md](skills/anti-slop/references/sources.md).
 
 ## Install
 
